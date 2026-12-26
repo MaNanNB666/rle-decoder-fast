@@ -4,6 +4,8 @@
 # Method: turn every letter into a space and split to get the counts, delete
 # the digits to get the letters, then repeat each letter its count of times.
 # No regular expressions: importing re costs more CPU than the decode itself.
+# Both translate passes run in C, and split() keeps multi-digit counts intact,
+# so the only Python-level loop is one join over the distinct runs.
 import os
 
 name = os.listdir("/input")[0]
